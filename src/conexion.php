@@ -1,5 +1,5 @@
 <?php
-$dsn = 'mysql:host=db;dbname=miapp;charset=utf8mb4';
+$dsn = 'pgsql:host=db;dbname=miapp;charset=utf8mb4';
 $username = 'root';
 $password = 'example';
 
