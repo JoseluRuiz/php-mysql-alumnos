@@ -6,9 +6,11 @@ $pass = getenv('DB_PASSWORD');
 $port = getenv('DB_PORT');
 
 try {
-    $conn = new PDO("pgsql:host=$host;port=$port;dbname=$db;charset=utf8", $user, $pass);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $dsn = "pgsql:host=$host;port=$port;dbname=$db";
+    $conn = new PDO($dsn, $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    ]);
+    $conn->exec("SET NAMES 'UTF8'");
 } catch (PDOException $e) {
     echo "❌ Error de conexión: " . $e->getMessage();
 }
-?>
